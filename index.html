@@ -35,6 +35,18 @@
       <div class="player-frame"><iframe id="videoFrame" title="Pemutar video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p id="playerDescription" class="muted"></p>
     </section>
+    <section id="adminPanel" class="admin-panel" hidden>
+      <p class="eyebrow">KHUSUS ADMIN</p><h2>Tambah video</h2>
+      <p class="muted">Masukkan tautan video YouTube yang pemiliknya mengizinkan penyematan (embed).</p>
+      <form id="videoAdminForm" class="admin-form">
+        <label for="newVideoTitle">Judul video</label><input id="newVideoTitle" required maxlength="160" placeholder="Judul video">
+        <label for="newVideoCategory">Kategori</label><select id="newVideoCategory"><option>Edukasi</option><option>Hiburan</option><option>Musik</option><option>Olahraga</option><option>Teknologi</option><option>Umum</option></select>
+        <label for="newVideoUrl">Tautan YouTube</label><input id="newVideoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=...">
+        <label for="newVideoDescription">Deskripsi (opsional)</label><textarea id="newVideoDescription" rows="3" maxlength="1200" placeholder="Ringkasan video dan sumbernya"></textarea>
+        <button id="saveVideoBtn" class="primary-btn" type="submit">Terbitkan video</button>
+        <p id="adminMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
     <section class="info-panel"><h2>Tonton dengan nyaman</h2><p>NontonCuan menampilkan video dari sumber yang diizinkan. Iklan membantu mendukung operasional platform. Jangan pernah mengeklik iklan hanya untuk mendapatkan imbalan.</p></section>
   </main>
   <footer><span>© <span id="year"></span> NontonCuan</span><span>Konten mengikuti ketentuan sumber masing-masing.</span></footer>
