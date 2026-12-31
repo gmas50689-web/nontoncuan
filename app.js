@@ -89,7 +89,62 @@ async function closePlayer() {
 function updateAccount(user) {
   currentUser = user;
   $("accountBtn").textContent = user ? "Keluar" : "Masuk";
+  refreshAdminAccess();
 }
+
+async function refreshAdminAccess() {
+  $("adminPanel").hidden = true;
+  if (!currentUser) return;
+  const { data, error } = await supabase.rpc("is_content_admin");
+  if (!error && data === true) $("adminPanel").hidden = false;
+}
+
+function youtubeVideoId(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return null;
+    let id = null;
+    if (url.hostname === "youtu.be") id = url.pathname.slice(1);
+    else if (["youtube.com","www.youtube.com","m.youtube.com"].includes(url.hostname)) {
+      if (url.pathname === "/watch") id = url.searchParams.get("v");
+      else if (url.pathname.startsWith("/embed/")) id = url.pathname.split("/")[2];
+      else if (url.pathname.startsWith("/shorts/")) id = url.pathname.split("/")[2];
+    }
+    return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+  } catch { return null; }
+}
+
+$("videoAdminForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!currentUser || $("adminPanel").hidden) return;
+  const title = $("newVideoTitle").value.trim();
+  const category = $("newVideoCategory").value;
+  const sourceUrl = $("newVideoUrl").value.trim();
+  const videoId = youtubeVideoId(sourceUrl);
+  if (!videoId) {
+    $("adminMessage").textContent = "Tautan YouTube tidak valid. Gunakan tautan video YouTube biasa.";
+    return;
+  }
+  $("saveVideoBtn").disabled = true;
+  $("adminMessage").textContent = "Menyimpan video…";
+  const { error } = await supabase.from("videos").insert({
+    title,
+    category,
+    description: $("newVideoDescription").value.trim(),
+    provider: "youtube",
+    embed_url: `https://www.youtube-nocookie.com/embed/${videoId}`,
+    thumbnail_url: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    is_published: true
+  });
+  $("saveVideoBtn").disabled = false;
+  if (error) {
+    $("adminMessage").textContent = "Gagal menyimpan: " + error.message;
+    return;
+  }
+  $("videoAdminForm").reset();
+  $("adminMessage").textContent = "Video berhasil diterbitkan.";
+  await loadVideos();
+});
 
 async function refreshSession() {
   const {data:{session}} = await supabase.auth.getSession();
