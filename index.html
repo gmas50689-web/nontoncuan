@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="NontonCuan — tempat menemukan video hiburan dan edukasi.">
+  <title>NontonCuan — Temukan Video Favoritmu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span> Nonton<span>Cuan</span></a>
+    <button id="accountBtn" class="outline-btn">Masuk</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">HIBURAN • EDUKASI • INSPIRASI</p>
+      <h1>Temukan tontonan<br><span>favoritmu.</span></h1>
+      <p class="hero-copy">Jelajahi video dari berbagai kategori dalam satu tempat.</p>
+      <div class="search-wrap"><input id="searchInput" type="search" placeholder="Cari video..." aria-label="Cari video"></div>
+    </section>
+    <nav id="categories" class="categories" aria-label="Kategori">
+      <button class="chip active" data-category="Semua">Semua</button>
+      <button class="chip" data-category="Hiburan">Hiburan</button>
+      <button class="chip" data-category="Edukasi">Edukasi</button>
+      <button class="chip" data-category="Musik">Musik</button>
+      <button class="chip" data-category="Olahraga">Olahraga</button>
+      <button class="chip" data-category="Teknologi">Teknologi</button>
+    </nav>
+    <section class="section-head"><div><p class="eyebrow">PILIHAN UNTUKMU</p><h2>Jelajahi video</h2></div><span id="videoCount" class="muted">0 video</span></section>
+    <section id="videoGrid" class="video-grid"><div class="empty-state">Memuat katalog video…</div></section>
+    <section id="playerSection" class="player-section" hidden>
+      <div class="section-head"><div><p class="eyebrow">SEDANG DIPUTAR</p><h2 id="playerTitle">Video</h2></div><button id="closePlayer" class="outline-btn">Tutup</button></div>
+      <div class="player-frame"><iframe id="videoFrame" title="Pemutar video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p id="playerDescription" class="muted"></p>
+    </section>
+    <section class="info-panel"><h2>Tonton dengan nyaman</h2><p>NontonCuan menampilkan video dari sumber yang diizinkan. Iklan membantu mendukung operasional platform. Jangan pernah mengeklik iklan hanya untuk mendapatkan imbalan.</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> NontonCuan</span><span>Konten mengikuti ketentuan sumber masing-masing.</span></footer>
+  <dialog id="authDialog">
+    <form id="authForm" class="auth-form">
+      <button type="button" id="authClose" class="dialog-close" aria-label="Tutup">×</button>
+      <p class="eyebrow">AKUN NONTONCUAN</p><h2 id="authHeading">Masuk</h2>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required placeholder="nama@email.com">
+      <label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter">
+      <button id="authSubmit" class="primary-btn" type="submit">Masuk</button>
+      <button id="authMode" class="text-btn" type="button">Belum punya akun? Daftar</button>
+      <p id="authMessage" class="form-message" role="status"></p>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
