@@ -95,8 +95,8 @@ function updateAccount(user) {
 async function refreshAdminAccess() {
   $("adminPanel").hidden = true;
   if (!currentUser) return;
-  const { data, error } = await supabase.rpc("is_content_admin");
-  if (!error && data === true) $("adminPanel").hidden = false;
+  const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", currentUser.id).maybeSingle();
+  if (!error && data?.role === "admin") $("adminPanel").hidden = false;
 }
 
 function youtubeVideoId(value) {
